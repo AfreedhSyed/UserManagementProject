@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<script src="js/resources/jquery-3.6.0.min.js"></script>
+<script src="js/resources/popper.min.js"></script>
+<script src="js/resources/bootstrap.min.js"></script>
+<script src="js/resources/sweetalert2.all.min.js"></script>
+
+<script src="js/login.js"></script>
+<script src="js/register.js"></script>
+<script src="js/resetPassword.js"></script>
+
+<link rel="stylesheet" href="css/sweetalert2.min.css">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/loginPage.css">
+</head>
+
+<body>
+	<header class="main-header" style="padding: 10px;">
+		<div class="header-container">
+			<h3 class="logo">User Management System</h3>
+		</div>
+	</header>
+
+	<div id="login-block">
+		<h1 id="login-heading">LOGIN</h1>
+		<form autocomplete="off">
+			<label class="input-label" for="admin_id">Admin ID</label> <input
+				type="text" class="form-control" name="adminId" id="admin_id">
+			<span class="text-danger error-msg" id="idEmpty">Admin ID
+				cannot be empty.</span> <span class="text-danger error-msg" id="idNotFound">Invalid
+				Admin ID.</span> <br> <label class="input-label" for="admin_password">Password</label>
+			<div class="input-group">
+				<input type="password" class="form-control" name="adminPassword"
+					id="admin_password">
+				<div class="input-group-append">
+					<button class="btn btn-outline-secondary toggle-pwd" tabindex="-1"
+						onclick="togglePassword3('admin_password',this)" type="button">
+						<span class="eye-icon"><img src="images/eye.svg"
+							alt="toggle"></span>
+					</button>
+				</div>
+			</div>
+			<span class="text-danger error-msg" id="pwdEmpty">Password
+				cannot be empty.</span> <span class="text-danger error-msg"
+				id="pwdIncorrect">Incorrect Password.</span> <br> <span
+				class="text-danger error-msg" id="adminNotFound">Invalid
+				Admin Credentials</span>
+
+			<div class="d-flex justify-content-end">
+				<a href="#forgotPasswordQuestionModal" data-toggle="modal">
+					<p class="text-secondary forgot-password">Forgot Password?</p>
+				</a>
+			</div>
+
+			<br>
+			<button type="button" class="btn btn-dark" name="login-btn"
+				id="login-btn" onclick="loginAdmin()">Login</button>
+			<p id="user-register-line">
+				New User? Click here to <a data-toggle="modal" href="#registerModal">Register</a>
+			</p>
+		</form>
+	</div>
+
+	<div class="modal fade" id="forgotPasswordQuestionModal" tabindex="-1"
+		data-backdrop="static" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Reset Password</h5>
+					<button type="button" class="close custom-close"
+						onclick="clearQuestionModalInputs()" data-dismiss="modal">&times;</button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+						<label for="fg-pd-admin-email" class="col-form-label">Email</label>
+						<input type="text" class="form-control" id="fg-pd-admin-email">
+						<span class="text-danger error-msg" id="reset-pwd-email-err"></span>
+					</div>
+
+					<div id="security-question-section" style="display: none;">
+						<div class="mb-3">
+							<label class="col-form-label">Security Question</label> <input
+								type="text" class="form-control" id="fg-pd-question" readonly>
+						</div>
+						<div class="mb-3">
+							<label for="fg-pd-answer" class="col-form-label">Your
+								Answer</label> <input type="text" class="form-control" id="fg-pd-answer">
+							<span class="text-danger error-msg" id="reset-pwd-answer-err"></span>
+						</div>
+					</div>
+
+					<button type="button" class="btn btn-secondary"
+						onclick="clearQuestionModalInputs()">Clear</button>
+					<button type="button" id="reset-pwd-btn" onclick="resetPassword()"
+						class="btn btn-dark">Submit</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="resetPasswordModal" tabindex="-1"
+		data-backdrop="static" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered"
+			style="max-width: 350px;">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Change Password</h4>
+					<button type="button" class="close custom-close"
+						onclick="clearPasswordModalInputs()" data-dismiss="modal">&times;</button>
+				</div>
+				<div class="modal-body">
+					<form id="resetPasswordForm" autocomplete="off">
+						<div class="mb-3">
+							<label for="reset-new-pwd" class="col-form-label">New
+								Password:</label>
+							<div class="input-group">
+								<input type="password" class="form-control" id="reset-new-pwd"
+									required>
+								<div class="input-group-append">
+									<button class="btn btn-outline-secondary toggle-pwd"
+										onclick="togglePassword3('reset-new-pwd',this)" type="button">
+										<span class="eye-icon"><img src="images/eye.svg"
+											alt="toggle"></span>
+									</button>
+								</div>
+							</div>
+							<span class="text-danger error-msg" id="reset-new-pwd-err"></span>
+						</div>
+						<div class="mb-3">
+							<label for="reset-confirm-pwd" class="col-form-label">Confirm
+								Password:</label>
+							<div class="input-group">
+								<input type="password" class="form-control"
+									id="reset-confirm-pwd" required>
+								<div class="input-group-append">
+									<button class="btn btn-outline-secondary toggle-pwd"
+										onclick="togglePassword3('reset-confirm-pwd',this)"
+										type="button">
+										<span class="eye-icon"><img src="images/eye.svg"
+											alt="toggle"></span>
+									</button>
+								</div>
+							</div>
+							<span class="text-danger error-msg" id="reset-confirm-pwd-err"></span>
+						</div>
+						<button type="button" class="btn btn-secondary"
+							onclick="clearPasswordModalInputs()">Clear</button>
+						<button type="button" class="btn btn-primary"
+							onclick="performFinalPasswordReset()">Change Password</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="registerModal" tabindex="-1"
+		data-backdrop="static" data-keyboard="false" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header pt-1 pb-1 justify-content-center">
+					<h4 class="modal-title w-100 text-center">Admin Registration</h4>
+					<button type="button" class="close custom-close"
+						onclick="clearRegisterForm()" data-dismiss="modal">&times;</button>
+				</div>
+				<div class="modal-body">
+					<form id="registrationForm">
+						<div class="form-row mb-3">
+							<div class="form-group col-sm-4">
+								<label for="register-admin-id">Admin ID <span
+									class="text-danger">*</span></label> <input type="text"
+									class="form-control" id="register-admin-id" required> <span
+									class="text-danger error-msg" id="id-err"></span>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-password">Password <span
+									class="text-danger">*</span></label>
+								<div class="input-group">
+									<input type="password" class="form-control"
+										id="register-admin-password" required>
+									<div class="input-group-append">
+										<button class="btn btn-outline-secondary toggle-pwd"
+											onclick="togglePassword3('register-admin-password',this)"
+											type="button">
+											<span class="eye-icon"><img src="images/eye.svg"
+												alt="toggle"></span>
+										</button>
+									</div>
+								</div>
+								<span class="text-danger error-msg" id="password-err"></span>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-confirm-password"> Confirm
+									Password <span class="text-danger">*</span>
+								</label>
+
+								<div class="input-group">
+									<input type="password" class="form-control"
+										id="register-admin-confirm-password" required>
+									<script>
+										document
+												.getElementById(
+														"register-admin-confirm-password")
+												.addEventListener("paste",
+														function(e) {
+															e.preventDefault();
+														});
+									</script>
+									<div class="input-group-append">
+										<button class="btn btn-outline-secondary toggle-pwd"
+											onclick="togglePassword3('register-admin-confirm-password', this)"
+											type="button">
+											<span class="eye-icon"> <img src="images/eye.svg"
+												alt="toggle">
+											</span>
+										</button>
+									</div>
+								</div>
+
+								<span class="text-danger error-msg" id="confirm-password-err"></span>
+							</div>
+						</div>
+
+						<div class="form-row mb-3">
+							<div class="form-group col-sm-4">
+								<label for="register-admin-first-name">First Name <span
+									class="text-danger">*</span></label> <input type="text"
+									class="form-control" id="register-admin-first-name" required>
+								<span class="text-danger error-msg" id="first-name-err"></span>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-middle-name">Middle Name</label> <input
+									type="text" class="form-control"
+									id="register-admin-middle-name">
+									<span class="text text-danger error-msg" id="middle-name-err"></span>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-last-name">Last Name <span
+									class="text-danger">*</span></label> <input type="text"
+									class="form-control" id="register-admin-last-name" required>
+								<span class="text-danger error-msg" id="last-name-err"></span>
+							</div>
+						</div>
+
+						<div class="form-row mb-3">
+							<div class="form-group col-sm-4">
+								<label for="register-admin-email">Email <span
+									class="text-danger">*</span></label> <input type="email"
+									class="form-control" id="register-admin-email" required>
+								<span class="text-danger error-msg" id="email-err"></span>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-contact">Contact <span
+									class="text-danger">*</span></label> <input type="tel"
+									class="form-control" id="register-admin-contact" required>
+								<span class="text-danger error-msg" id="contact-err"></span>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-gender">Gender <span
+									class="text-danger">*</span></label> <select class="form-control"
+									id="register-admin-gender">
+									<option value="">Select Gender</option>
+									<option value="Male">Male</option>
+									<option value="Female">Female</option>
+									<option value="Non-binary">Non-binary</option>
+									<option value="Other">Other</option>
+									<option value="PNTS">Prefer not to say</option>
+								</select> <span class="text-danger error-msg" id="gender-err"></span>
+							</div>
+						</div>
+
+						<div class="form-row mb-3">
+							<div class="form-group col-sm-8">
+								<label for="register-admin-address">Address</label>
+								<textarea class="form-control" id="register-admin-address"
+									rows="1" style="resize: none"></textarea>
+							</div>
+							<div class="form-group col-sm-4">
+								<label for="register-admin-dob">Date of Birth <span
+									class="text-danger">*</span></label> <input type="date"
+									class="form-control max-today" id="register-admin-dob"> <span
+									class="text-danger error-msg" id="dob-err"></span>
+							</div>
+						</div>
+
+						<div class="form-row mb-3">
+							<div class="form-group col-sm-7">
+								<label for="register-admin-fp-question">Security
+									Question <span class="text-danger">*</span>
+								</label> <select class="form-control" id="register-admin-fp-question">
+									<option value="">Select Question</option>
+									<option
+										value="What was the name of your childhood best friend?">What
+										was the name of your childhood best friend?</option>
+									<option value="What was the name of your first school?">What
+										was the name of your first school?</option>
+									<option value="What is your favorite movie?">What is
+										your favorite movie?</option>
+								</select> <span class="text-danger error-msg" id="question-err"></span>
+							</div>
+							<div class="form-group col-sm-5">
+								<label for="register-admin-fp-answer">Answer <span
+									class="text-danger">*</span></label> <input type="text"
+									class="form-control" id="register-admin-fp-answer" required>
+								<span class="text-danger error-msg" id="answer-err"></span>
+							</div>
+						</div>
+
+						<div class="d-flex justify-content-end">
+							<button type="button" onclick="clearRegisterForm()"
+								class="btn btn-dark mr-3">Clear</button>
+							<button type="button" class="btn btn-primary"
+								onclick="registerAdmin(event)">Register</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer class="main-footer">
+		<p style="margin: 0px;">© 2026 User Management System | All Rights Reserved</p>
+	</footer>
+</body>
+</html>

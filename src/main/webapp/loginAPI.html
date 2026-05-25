@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>LoginAPI</title>
+<script src="js/resources/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+	<form id="loginForm" action="admin" method="POST">
+		<input type="hidden" name="action" value="login"> 
+		<input name="AdminId" type="text" value="Afreedh@123" hidden> 
+		<input name="Password" type="password" value="Afreedh@123" hidden> 
+		<input type="submit" hidden>
+	</form>
+</body>
+<script>
+
+	 $(document).ready(function() {
+	      $("#loginForm").submit();
+	  });
+
+</script>
+</html>

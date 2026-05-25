@@ -1,0 +1,321 @@
+@charset "ISO-8859-1";
+
+body {
+	background: #f9f9f9;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.main-header {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	background: #142d4c;
+	color: white;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	padding: 0px 15px;
+}
+
+/* LEFT SECTION */
+.welcome-container {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	color: white;
+}
+
+#welcome-heading {
+	margin: 2;
+	font-size: 30px;
+}
+
+/* CENTER SECTION */
+.logo-container {
+	flex: 1;
+	text-align: center;
+	font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+		"Lucida Sans", Arial, sans-serif;
+}
+
+.logo {
+	margin: 0;
+	font-size: 35px;
+	font-weight: bold;
+}
+
+/* RIGHT SECTION */
+.header-right-section {
+	flex: 1;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 0px;
+}
+
+/* CLOCK */
+.clock-box {
+	color: white;
+	font-size: 14px;
+	font-weight: bold;
+	padding: 8px 15px;
+	background: rgba(255, 255, 255, 0.1);
+	padding: 8px 15px;
+	border-radius: 8px;
+	font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+		"Lucida Sans", Arial, sans-serif;
+}
+
+/* PROFILE */
+#profile-dropdown {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	text-decoration: none;
+}
+
+#profile-icon {
+	height: 40px;
+	width: 40px;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+	min-width: 250px;
+}
+
+.dropdown-item {
+	display: flex;
+	align-items: center;
+}
+
+.menu-icon {
+	width: 18px;
+	height: 18px;
+	margin-right: 10px;
+}
+
+/* ================= USER TABLE ================= */
+#user-list-block {
+	background-color: white;
+	border-radius: 5px;
+	margin: 0px 20px;
+	font-size: smaller;
+}
+
+/* TABLE HEADERS */
+#user-table thead th {
+	vertical-align: middle !important;
+	text-align: center;
+}
+
+/* COMMON HEADER CONTENT */
+.th-content {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	cursor: pointer;
+}
+
+/* SORTABLE HEADERS */
+.sortable-header .th-content {
+	justify-content: space-between;
+}
+
+/* NORMAL HEADERS */
+th:not(.sortable-header) .th-content {
+	justify-content: center;
+	cursor: pointer;
+}
+
+/* SORT ICON */
+.sort-icon {
+	width: 10px !important;
+	height: 10px !important;
+	flex-shrink: 0;
+	margin-left: 5px;
+}
+
+/* ================= SEARCH BLOCK ================= */
+#search-user-block {
+	background-color: aliceblue;
+	margin: 10px 20px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	border-radius: 2px;
+	font-size: smaller;
+}
+
+#search-btns {
+	display: flex;
+	justify-content: end;
+	width: 100%;
+}
+
+/* ================= TABLE CONTAINER ================= */
+.table-container {
+	max-height: 360px;
+	overflow-y: auto;
+	border: 1px solid #ddd;
+	margin-bottom: 0px;
+}
+
+/* STICKY TABLE HEADER */
+.table-container thead th {
+	position: sticky;
+	top: 0;
+	background: aliceblue;
+	z-index: 2;
+}
+
+.table-header {
+	background: aliceblue;
+}
+
+#user-edit-btn, #user-delete-btn {
+	padding-top: 0px;
+	padding-bottom: 0px;
+}
+
+/* ================= CRUD BUTTONS ================= */
+#crud-user {
+	display: flex;
+	justify-content: center;
+	margin: 20px;
+}
+
+/* ================= PAGINATION ================= */
+#pagination-block {
+	display: flex;
+	align-items: center;
+	background-color: white;
+	font-size: smaller;
+	border: 1px solid aliceblue;
+	padding: 10px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* LEFT */
+.page-size {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	margin-left: 10px;
+}
+
+/* CENTER */
+.pagination-center {
+	flex: 2;
+	display: flex;
+	align-items: center;
+	justify-content: last baseline;
+}
+
+/* PAGE INFO */
+.page-info {
+	font-size: small;
+	color: #333;
+}
+
+/* PAGE NUMBERS */
+.page-numbers {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-left: 50%;
+	color: black;
+}
+
+/* RIGHT */
+.page-jump {
+	flex: 2;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+}
+
+.page-link {
+	color: black;
+}
+
+/* ================= MODALS ================= */
+#changePasswordModal .modal-dialog {
+	max-width: 450px;
+	width: 90%;
+}
+
+/* ================= LOGOUT CUSTOM POPUP ================= */
+#customLogoutOverlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	display: none;
+	justify-content: center;
+	align-items: center;
+	z-index: 99999;
+}
+
+#customLogoutBox {
+	width: 500px;
+	background: white;
+	border-radius: 6px;
+	text-align: center;
+	padding: 40px;
+}
+
+.logout-icon {
+	width: 100px;
+	height: 100px;
+	border: 5px solid #f0ad6d;
+	border-radius: 50%;
+	margin: auto;
+	color: #f0ad6d;
+	font-size: 60px;
+	line-height: 90px;
+	font-weight: bold;
+}
+
+.logout-btn-container {
+	margin-top: 30px;
+	display: flex;
+	justify-content: center;
+	gap: 15px;
+}
+
+.logout-btn {
+	background: #6c63ff;
+	color: white;
+	border: none;
+	padding: 10px 25px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.cancel-btn {
+	background: gray;
+	color: white;
+	border: none;
+	padding: 10px 25px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+/* ================= FOOTER ================= */
+.main-footer {
+	width: 100%;
+	background: #142d4c;
+	color: white;
+	text-align: center;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	padding: 6px;
+	font-size: 14px;
+}
+
+.page-content {
+	flex: 1;
+}

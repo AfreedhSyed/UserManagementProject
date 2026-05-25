@@ -1,0 +1,166 @@
+body {
+	min-height: 100vh;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	background: #f2f2f9;
+	font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+		"Lucida Sans", Arial, sans-serif;
+}
+
+/* ---------- HEADER ---------- */
+.main-header {
+	display: flex;
+	position: static;
+	justify-content: center;
+	align-items: center;
+	
+	top: 0;
+	width: 100%;
+	background: #142d4c;
+	color: white;
+	text-align: center;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	padding: 0px 10px 0px 10px;
+}
+
+.logo {
+	margin: 0;
+	font-size: 30px;
+	font-weight: bolder;
+}
+
+/* ---------- LOGIN BLOCK (CENTER) ---------- */
+#login-block {
+	margin: auto;
+	padding: 40px;
+	width: 380px;
+	background: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 2px 50px rgba(0, 0, 0, 0.3);
+}
+
+#login-heading {
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+.error-msg {
+	font-size: small;
+	display: none;
+}
+
+#login-btn {
+	width: 100%;
+	margin-bottom: 15px;
+}
+
+.forgot-password {
+	margin-bottom: 0px;
+}
+
+/* ---------- FOOTER ---------- */
+.main-footer {
+	width: 100%;
+	background-color: #142d4c;
+	color: white;
+	text-align: center;
+	padding: 6px;
+	font-size: 14px;
+}
+
+/* ---------- MODAL CLOSE BUTTON ---------- */
+.custom-close {
+	font-size: 28px;
+	font-weight: bold;
+}
+
+/* 1. Remove the highlighting/focus outline from the toggle button */
+.toggle-pwd:focus, .toggle-pwd:active, .toggle-pwd:hover {
+	outline: none !important;
+	box-shadow: none !important;
+	background-color: #fff !important; /* Matches your input background */
+	border-color: #ced4da !important;
+	/* Matches Bootstrap's default border */
+}
+
+/* 2. Prevent the button from changing color when clicked */
+.btn-outline-secondary:not(:disabled):not(.disabled):active {
+	background-color: #fff;
+	color: inherit;
+	border-color: #ced4da;
+}
+
+/* --- Unified Input Group Styling --- */
+
+/* 1. Target the group as the main container */
+.input-group {
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* 2. Style the input: Remove its individual border and focus effect */
+.input-group .form-control {
+    border-right: none; /* Remove border between input and button */
+}
+
+.input-group .form-control:focus {
+    box-shadow: none !important; /* Remove the default Bootstrap glow */
+    border-color: #ced4da; /* Keep default border color when focused */
+}
+
+/* 3. Style the button: Remove left border to merge with input */
+.toggle-pwd {
+    border-left: none !important; 
+    background-color: #fff !important;
+    border-color: #ced4da !important;
+}
+
+/* 4. THE MAGIC: Apply the focus effect to the WHOLE group when input is clicked */
+.input-group:focus-within {
+    border-radius: 0.25rem;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Bootstrap blue glow */
+}
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .toggle-pwd {
+    border-color: #80bdff !important; /* Bootstrap blue border */
+}
+
+/* 5. Clean up eye icon */
+.eye-icon img {
+    width: 20px;
+    height: auto;
+    opacity: 0.7;
+}
+
+.toggle-pwd:hover .eye-icon img {
+    opacity: 1;
+}
+
+/* Full-screen loader overlay */
+#loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+    z-index: 10000;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-text {
+    margin-top: 15px;
+    color: #142d4c;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Hide dashboard content while loading */
+.initial-hide {
+    display: none;
+}

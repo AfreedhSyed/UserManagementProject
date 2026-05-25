@@ -1,0 +1,17 @@
+# Eclipse metadata files
+.project
+.classpath
+.settings/
+.metadata/
+
+# Maven build directory
+target/
+
+# WildFly / Server temporary runtime outputs
+bin/
+build/
+*.war
+*.ear
+
+# System logs
+*.log
